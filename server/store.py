@@ -488,7 +488,7 @@ class KnowledgeVaultStore:
             if not shared and lex_score <= 0.0:
                 continue
 
-            combined = round((len(shared) * 2.0) + lex_score, 4)
+            combined = round((len(shared) * 2.0) + lex_score, 6)
             reasons: list[str] = []
             if shared:
                 reasons.append(f"shared tags: {', '.join(shared)}")
