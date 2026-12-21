@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledgevault-mcp"
+version = "1.0.0"
+description = "A lightweight local knowledge-base and research-memory MCP server powered by SQLite FTS5."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.12,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "anyio>=4",
+]
+
+[project.scripts]
+knowledgevault-mcp = "server.main:main"
+knowledgevault-client = "client.main:main"
+
+[tool.setuptools]
+packages = ["client", "server"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

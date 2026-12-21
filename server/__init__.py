@@ -1,0 +1,1 @@
+"""KnowledgeVault MCP server package."""
